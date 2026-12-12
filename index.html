@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư mời đi chơi · Thứ Bảy 19/12</title>
+<meta name="description" content="Một lời mời đi chơi Thứ Bảy 19/12. Nút từ chối hơi nhát.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <span class="mark" aria-hidden="true">HM</span>
+  <p class="bar-note">Thư mời gửi riêng <span data-name>Thùy Trang</span></p>
+</header>
+
+<main class="stage">
+  <article class="card" id="card" aria-live="polite">
+
+    <!-- Màn 1: lời mời -->
+    <section class="screen is-active" data-screen="invite" aria-labelledby="invite-title">
+      <svg class="buddy" data-mood="happy" viewBox="0 0 120 120" role="img" aria-label="Một bạn nhỏ màu vàng đang cười">
+        <use href="#buddy"/>
+      </svg>
+      <h1 id="invite-title" class="name" data-name>Thùy Trang</h1>
+      <p class="lead">Thông báo khẩn: Hoài Minh trân trọng mời cậu đi chơi. Có ăn, có chơi, có người trả tiền.</p>
+      <p class="facts">
+        <span>Thứ Bảy, 19 tháng 12</span><i class="dia" aria-hidden="true"></i><span>Giờ do cậu chọn</span>
+      </p>
+      <p class="quip" data-quip></p>
+      <div class="actions" data-actions>
+        <button type="button" class="btn btn-ink" data-yes>Đồng ý</button>
+        <button type="button" class="btn btn-soft" data-refuse>Từ chối</button>
+      </div>
+      <div class="alt" data-alt hidden>
+        <p class="alt-note">Nếu Thứ Bảy không được thì:</p>
+        <div class="alt-row">
+          <button type="button" class="btn btn-soft" data-reschedule>Hẹn hôm khác</button>
+          <button type="button" class="btn btn-ghost" data-decline>Không đi đâu, thật đấy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hẹn hôm khác -->
+    <section class="screen" data-screen="reschedule" aria-labelledby="re-title">
+      <h2 id="re-title" class="title">Vậy hôm nào cậu rảnh?</h2>
+      <p class="lead">Chọn một ngày, tớ dời lịch theo cậu.</p>
+      <div class="cal" data-cal></div>
+      <p class="quip" data-cal-quip></p>
+      <div class="actions">
+        <button type="button" class="btn btn-ink" data-re-ok disabled>Chốt ngày này</button>
+        <button type="button" class="btn btn-ghost" data-back-invite>Quay lại</button>
+      </div>
+    </section>
+
+    <!-- Từ chối thật -->
+    <section class="screen" data-screen="declined" aria-labelledby="de-title">
+      <svg class="buddy" data-mood="sad" viewBox="0 0 120 120" role="img" aria-label="Bạn nhỏ màu vàng hơi buồn"><use href="#buddy"/></svg>
+      <h2 id="de-title" class="title">Không sao cả</h2>
+      <p class="lead">Tớ hiểu mà. Vé mời này không có hạn dùng, khi nào rảnh thì nhắn tớ nhé.</p>
+      <div class="stub">
+        <p class="stub-big">Vé còn hiệu lực</p>
+        <p class="stub-small">Dành cho <span data-name>Thùy Trang</span>, dùng lúc nào cũng được</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ink" data-changed-mind>Thôi, đổi ý rồi</button>
+      </div>
+    </section>
+
+    <!-- Đồng ý -->
+    <section class="screen" data-screen="yes" aria-labelledby="yes-title">
+      <svg class="buddy" data-mood="love" viewBox="0 0 120 120" role="img" aria-label="Bạn nhỏ màu vàng vui mừng"><use href="#buddy"/></svg>
+      <h2 id="yes-title" class="title big">Biết ngay mà</h2>
+      <p class="lead">Giờ cậu trả lời vài câu, tớ lo phần còn lại.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-ink" data-start-quiz>Bắt đầu</button>
+      </div>
+    </section>
+
+    <!-- Trắc nghiệm -->
+    <section class="screen" data-screen="quiz" aria-labelledby="q-title">
+      <div class="progress" aria-hidden="true"><span data-progress></span></div>
+      <h2 id="q-title" class="title" data-q-title></h2>
+      <p class="hint" data-q-hint></p>
+      <div class="options" data-q-options></div>
+      <p class="quip" data-q-quip></p>
+      <div class="actions">
+        <button type="button" class="btn btn-ink" data-q-next>Tiếp</button>
+        <button type="button" class="btn btn-ghost" data-q-back>Quay lại</button>
+      </div>
+    </section>
+  </article>
+
+  <!-- Vé cuối -->
+  <article class="ticket" data-ticket hidden aria-labelledby="t-title">
+    <div class="ticket-main">
+      <h2 id="t-title" class="title">Vé hẹn hò</h2>
+      <p class="ticket-who"><span data-name>Thùy Trang</span> và Hoài Minh</p>
+      <p class="ticket-date" data-t-date>Thứ Bảy, 19 tháng 12</p>
+      <dl class="ticket-rows" data-t-rows></dl>
+    </div>
+    <div class="ticket-stub">
+      <p class="stub-big">Ghế ngồi</p>
+      <p class="stub-small">Bên cạnh Hoài Minh</p>
+      <svg class="barcode" viewBox="0 0 120 40" aria-hidden="true" data-barcode></svg>
+    </div>
+  </article>
+  <div class="ticket-after" data-ticket-after hidden>
+    <p class="lead">Câu trả lời đã được gửi cho tớ nha. Hẹn gặp cậu <span data-t-day>Thứ Bảy</span>.</p>
+    <button type="button" class="btn btn-soft" data-edit>Sửa lại câu trả lời</button>
+  </div>
+</main>
+
+<button type="button" class="btn btn-soft runner" data-runner hidden>Từ chối</button>
+<canvas class="confetti" data-confetti aria-hidden="true" hidden></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="buddy" viewBox="0 0 120 120"><g class="b-body">
+    <ellipse class="b-shadow" cx="60" cy="112" rx="30" ry="5"/>
+    <path class="b-tuft" d="M58 14c-6-10 4-14 6-6 3-8 12-2 4 6"/>
+    <circle class="b-face" cx="60" cy="62" r="46"/>
+    <circle class="b-cheek" cx="32" cy="74" r="7"/>
+    <circle class="b-cheek" cx="88" cy="74" r="7"/>
+    <g class="m m-happy">
+      <circle class="b-ink" cx="44" cy="56" r="5"/><circle class="b-ink" cx="76" cy="56" r="5"/>
+      <path class="b-line" d="M46 74q14 14 28 0"/>
+    </g>
+    <g class="m m-surprised">
+      <circle class="b-ink" cx="44" cy="54" r="6"/><circle class="b-ink" cx="76" cy="54" r="6"/>
+      <ellipse class="b-ink" cx="60" cy="80" rx="6" ry="8"/>
+    </g>
+    <g class="m m-sad">
+      <path class="b-line" d="M38 52l12 4M82 52l-12 4"/>
+      <circle class="b-ink" cx="45" cy="62" r="4"/><circle class="b-ink" cx="75" cy="62" r="4"/>
+      <path class="b-line" d="M48 84q12-10 24 0"/>
+    </g>
+    <g class="m m-cry">
+      <path class="b-line" d="M38 58q7-6 14 0M68 58q7-6 14 0"/>
+      <path class="b-tear" d="M41 64q-5 14 0 18q5-4 0-18zM79 64q-5 14 0 18q5-4 0-18z"/>
+      <path class="b-line" d="M46 86q14-12 28 0"/>
+    </g>
+    <g class="m m-love">
+      <path class="b-heart" d="M44 62c-8-6-8-14-2-15 3 0 4 2 4 3 0-1 1-3 4-3 6 1 6 9-6 15zM76 62c-8-6-8-14-2-15 3 0 4 2 4 3 0-1 1-3 4-3 6 1 6 9-6 15z"/>
+      <path class="b-mouth" d="M44 72q16 22 32 0z"/>
+    </g>
+  </g></symbol>
+</svg>
+
+<footer class="foot">
+  <p>Thư mời làm tay bởi Hoài Minh, tháng 12 năm 2026.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="track.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
