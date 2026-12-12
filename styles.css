@@ -22,7 +22,8 @@ body {
   min-height: 100svh;
   background: var(--ground);
   color: var(--ink);
-  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-family: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
   font-size: var(--step-body);
   line-height: 1.5;
   display: flex;
@@ -42,17 +43,18 @@ button { font: inherit; color: inherit; }
   padding: 20px var(--margin) 0;
 }
 .mark {
+  font-weight: 800;
   display: inline-grid;
   place-items: center;
   width: 48px;
   height: 48px;
   background: var(--ink);
   color: var(--ground);
-  font-style: italic;
+ 
   font-size: 1.25rem;
   border-radius: 50%;
 }
-.bar-note { margin: 0; font-size: var(--step-body); font-style: italic; text-align: right; }
+.bar-note { margin: 0; font-size: var(--step-body); text-align: right; }
 
 /* Sân khấu và tấm thiệp */
 .stage {
@@ -100,22 +102,20 @@ button { font: inherit; color: inherit; }
 .name {
   margin: 0;
   font-size: var(--step-name);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1;
+  font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 .title {
   margin: 0 0 12px;
   font-size: var(--step-head);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.08;
+  font-weight: 800;
+  line-height: 1.1;
   letter-spacing: -0.01em;
 }
 .title.big { font-size: var(--step-name); }
 .lead { margin: 18px auto 0; max-width: 34ch; text-wrap: balance; font-size: var(--step-lead); line-height: 1.35; }
-.hint { margin: 0 0 16px; font-style: italic; color: var(--muted); }
+.hint { margin: 0 0 16px; color: var(--muted); }
 .facts {
   margin: 22px 0 0;
   display: flex;
@@ -126,7 +126,7 @@ button { font: inherit; color: inherit; }
   font-size: var(--step-body);
 }
 .dia { display: inline-block; width: 9px; height: 9px; background: var(--ink); transform: rotate(45deg); }
-.quip { min-height: 1.5em; margin: 18px auto 0; max-width: 32ch; font-style: italic; color: var(--muted); }
+.quip { min-height: 1.5em; margin: 18px auto 0; max-width: 32ch; color: var(--muted); }
 .quip:empty { min-height: 0; margin: 0; }
 
 /* Bạn nhỏ */
@@ -160,6 +160,7 @@ button { font: inherit; color: inherit; }
   min-height: 60px;
 }
 .btn {
+  font-weight: 600;
   min-height: 52px;
   padding: 12px 26px;
   border: 0;
@@ -193,7 +194,7 @@ button { font: inherit; color: inherit; }
 .alt { margin-top: 28px; padding-top: 24px; background: var(--soft); margin-inline: calc(-1 * clamp(24px, 5vw, 56px)); padding: 22px clamp(20px, 4vw, 40px) 26px; }
 .alt[hidden] { display: none; }
 .alt:not([hidden]) { animation: rise .5s var(--ease) both; }
-.alt-note { margin: 0 0 12px; font-style: italic; }
+.alt-note { margin: 0 0 12px; }
 .alt-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
 .alt .btn-soft { background: var(--paper); }
 
@@ -216,7 +217,7 @@ button { font: inherit; color: inherit; }
 .opt:active { transform: scale(.985); }
 .opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .opt-label { display: block; font-size: var(--step-body); }
-.opt-note { display: block; font-size: 1rem; font-style: italic; opacity: .8; }
+.opt-note { display: block; font-size: 1rem; opacity: .8; }
 .text-answer {
   width: 100%;
   min-height: 56px;
@@ -227,11 +228,11 @@ button { font: inherit; color: inherit; }
   color: var(--ink);
   font: inherit;
 }
-.text-answer::placeholder { color: var(--muted); font-style: italic; }
+.text-answer::placeholder { color: var(--muted); }
 
 /* Lịch hẹn lại */
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 22px; }
-.cal-head { font-size: var(--step-small); font-style: italic; color: var(--muted); }
+.cal-head { font-size: var(--step-small); color: var(--muted); }
 .cal-day {
   aspect-ratio: 1;
   border: 0;
@@ -246,7 +247,7 @@ button { font: inherit; color: inherit; }
 .cal-day:hover { background: var(--soft-hover); }
 .cal-day[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .cal-day.is-far { background: transparent; color: var(--muted); }
-.cal-month { grid-column: 1 / -1; text-align: left; font-style: italic; margin-top: 6px; }
+.cal-month { grid-column: 1 / -1; text-align: left; margin-top: 6px; }
 
 /* Vé còn hiệu lực */
 .stub {
@@ -257,7 +258,7 @@ button { font: inherit; color: inherit; }
   border-top: 6px dotted var(--paper);
   border-bottom: 6px dotted var(--paper);
 }
-.stub-big { margin: 0; font-size: var(--step-lead); font-style: italic; }
+.stub-big { margin: 0; font-weight: 800; font-size: var(--step-lead); }
 .stub-small { margin: 4px 0 0; font-size: 1rem; }
 
 /* Vé hẹn hò */
@@ -279,10 +280,10 @@ button { font: inherit; color: inherit; }
 @keyframes drop-flat { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(-3deg); } to { opacity: 1; transform: rotate(-1deg); } }
 .ticket-main { padding: clamp(28px, 5vw, 52px) clamp(28px, 5vw, 56px); }
-.ticket-who { margin: 0; font-size: var(--step-lead); font-style: italic; }
+.ticket-who { margin: 0; font-size: var(--step-lead); }
 .ticket-date { margin: 6px 0 22px; font-size: var(--step-lead); }
 .ticket-rows { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0; }
-.ticket-rows dt { font-style: italic; color: var(--muted); }
+.ticket-rows dt { font-weight: 600; color: var(--muted); }
 .ticket-rows dd { margin: 0; }
 .ticket-rows > * { animation: rise .5s var(--ease) both; }
 .ticket-stub {
@@ -300,7 +301,7 @@ button { font: inherit; color: inherit; }
 .ticket-after[hidden] { display: none; }
 .ticket-after .lead { margin-bottom: 20px; }
 
-.foot { padding: 0 var(--margin) 28px; text-align: center; font-style: italic; font-size: 1rem; }
+.foot { padding: 0 var(--margin) 28px; text-align: center; font-size: 1rem; }
 .foot p { margin: 0; }
 
 .confetti[hidden] { display: none; }

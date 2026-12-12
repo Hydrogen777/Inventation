@@ -34,4 +34,4 @@ Mỗi dòng gồm: thời gian, tên trong link, mã lượt mở (mỗi lần m
 ## Kiểm tra
 `node --test tests/logic.test.js` chạy test phần logic (tên trong link, vị trí nút chạy, bốc thăm, tóm tắt vé).
 
-Phông EB Garamond tải từ Google Fonts (có phông dự phòng). Bạn nhỏ màu vàng là hình SVG tự vẽ.
+Phông Baloo 2 tải từ Google Fonts (có phông dự phòng). Bạn nhỏ màu vàng là hình SVG tự vẽ.
