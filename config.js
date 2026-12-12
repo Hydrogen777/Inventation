@@ -6,7 +6,7 @@ window.DATE_CONFIG = {
   dateText: 'Thứ Bảy, 19 tháng 12',
 
   // Dán URL Web App của Google Apps Script vào đây (xem README). Để trống thì chỉ ghi ra console.
-  sheetUrl: 'https://script.google.com/macros/s/AKfycbwVCMTedjX6bq9B5ZGZ5Qp5j_lNu0VfpqXp_k6sj5ZajJrcB6chljbD1vo-1GzvBIHr/exec',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbyn7rjiOeh08wyCNZfoHiXaS_DzU8NuXm8NyOL50FMUnqvCyxwN8DHc6rVO_GRGpiiC/exec',
 
   refuseLabels: ['Từ chối', 'Chắc chưa?', 'Nghĩ lại đi mà', 'Bấm nhầm hả?', 'Nút này hư rồi', 'Thôi mà'],
   refuseLines: [
